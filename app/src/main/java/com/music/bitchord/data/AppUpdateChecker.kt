@@ -20,7 +20,7 @@ import okhttp3.Request
 import java.io.File
 
 /**
- * BitChord ships as a sideloaded APK off GitHub Releases rather than through
+ * Melora ships as a sideloaded APK off GitHub Releases rather than through
  * a store, so there's nothing to push an update notice on its own — this
  * polls the repo's "latest release" once per launch and compares its tag
  * against the running build.
@@ -42,8 +42,8 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
-    private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/kushagrasinghx/BitChord/releases/latest"
+    internal const val LATEST_RELEASE_URL =
+        "https://api.github.com/repos/fujii00/melora/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -94,21 +94,19 @@ object AppUpdateChecker {
     }
 
     /**
-     * One release carries the phone app and the TV app, each as a universal
-     * APK plus per-ABI splits:
+     * The Melora release carries APKs named with its product prefix and
+     * Android ABI, for example:
      *
-     *     BitChord-v1.8.apk     BitChord-v1.8_arm64-v8a.apk     ...
-     *     BitChordTV-v1.8.apk   BitChordTV-v1.8_arm64-v8a.apk   ...
+     *     Melora-1.10.1-android-universal.apk
+     *     Melora-1.10.1-android-arm64-v8a.apk
      *
-     * so this app's APKs are the ones named with its own
-     * [BuildConfig.UPDATE_APK_PREFIX] — "BitChord-" never matches a TV file,
-     * since the prefix ends at the hyphen. The universal build (no `_ABI`
-     * suffix) is taken first, as it installs anywhere; failing that, the split
-     * for this device's ABI. A release with neither leaves
+     * Only assets named with [BuildConfig.UPDATE_APK_PREFIX] are considered.
+     * Select the best matching device ABI, with the universal APK as a
+     * fallback. A release with neither leaves
      * [UpdateInfo.apkUrl] null and the UI falls back to opening the releases
      * page.
      */
-    private fun apkAssetUrl(release: JsonObject): String? = runCatching {
+    internal fun apkAssetUrl(release: JsonObject): String? = runCatching {
         val apks = release["assets"]?.jsonArray
             ?.mapNotNull { it as? JsonObject }
             ?.mapNotNull { asset ->
@@ -117,13 +115,10 @@ object AppUpdateChecker {
                 val ours = name.startsWith(BuildConfig.UPDATE_APK_PREFIX, ignoreCase = true) &&
                     name.endsWith(".apk", ignoreCase = true) &&
                     asset["state"]?.jsonPrimitive?.contentOrNull == "uploaded"
-                if (ours) name.removeSuffix(".apk").removeSuffix(".APK") to url else null
+                if (ours) UpdateReleaseAsset(name, url, uploaded = true) else null
             }
             .orEmpty()
-        apks.firstOrNull { (name, _) -> '_' !in name }?.second
-            ?: Build.SUPPORTED_ABIS.firstNotNullOfOrNull { abi ->
-                apks.firstOrNull { (name, _) -> name.endsWith("_$abi") }?.second
-            }
+        selectUpdateApkAsset(apks, BuildConfig.UPDATE_APK_PREFIX, Build.SUPPORTED_ABIS.toList())
     }.getOrNull()
 
     /**
@@ -142,7 +137,7 @@ object AppUpdateChecker {
             val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
             // Drop anything left over from an earlier attempt.
             dir.listFiles()?.forEach { it.delete() }
-            val target = File(dir, "bitchord-${info.version}.apk")
+            val target = File(dir, "melora-${info.version}.apk")
 
             val request = Request.Builder().url(url).build()
             Http.client.newCall(request).execute().use { response ->
@@ -253,4 +248,27 @@ object AppUpdateChecker {
         }
         return c.isPreRelease && !l.isPreRelease
     }
+}
+
+/** Picks a device-specific APK first, accepting both current hyphenated and legacy underscore ABI suffixes. */
+internal data class UpdateReleaseAsset(val name: String, val url: String, val uploaded: Boolean)
+
+internal fun selectUpdateApkAsset(
+    assets: List<UpdateReleaseAsset>,
+    prefix: String,
+    supportedAbis: List<String>,
+): String? {
+    val candidates = assets.filter { asset ->
+        asset.uploaded &&
+            asset.name.startsWith(prefix, ignoreCase = true) &&
+            asset.name.endsWith(".apk", ignoreCase = true)
+    }
+    fun stem(name: String) = name.substringBeforeLast('.', name)
+
+    return supportedAbis.firstNotNullOfOrNull { abi ->
+        candidates.firstOrNull { asset ->
+            val assetStem = stem(asset.name)
+            assetStem.endsWith("-$abi", ignoreCase = true) || assetStem.endsWith("_$abi", ignoreCase = true)
+        }?.url
+    } ?: candidates.firstOrNull { stem(it.name).endsWith("universal", ignoreCase = true) }?.url
 }

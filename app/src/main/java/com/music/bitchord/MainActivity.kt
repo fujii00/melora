@@ -4243,22 +4243,15 @@ private fun BitChordApp(
                                 }
                             }
                         }
-                        // Only worth surfacing where there's room for it and it won't
-                        // be mistaken for a per-page action — Home, at rest.
-                        if (route == null && detail == null && selectedTab == TAB_HOME) {
-                            updateNotice?.let { update ->
-                                IconButton(onClick = { showUpdateDialog = true }) {
-                                    Icon(
-                                        // An arrow rising out of a bar, not the
-                                        // little phone-with-an-arrow: at 24dp the
-                                        // handset outline is mush, and the glyph
-                                        // has to read as "newer version" rather
-                                        // than as "something about your device".
-                                        Icons.Rounded.Upgrade,
-                                        contentDescription = stringResource(R.string.update_available, update.version),
-                                        tint = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
+                        // Keep the update action beside the profile everywhere;
+                        // it appears only after the Melora release check finds a newer build.
+                        updateNotice?.let { update ->
+                            IconButton(onClick = { showUpdateDialog = true }) {
+                                Icon(
+                                    Icons.Rounded.Upgrade,
+                                    contentDescription = stringResource(R.string.update_available, update.version),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
                             }
                         }
                         // None on Settings or the pages opened from it: those are
