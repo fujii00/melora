@@ -1,0 +1,56 @@
+### App interface.
+
+discord-show-song = वह गाना दिखाएं जो आप अपने Discord प्रोफ़ाइल पर चला रहे हैं।
+discord-show-paused = रुकने पर दिखाएं
+discord-show-paused-desc = रुकते समय कार्ड को दृश्यमान रखें। प्लेबैक फिर से शुरू होने तक टाइमर Discord में छिपा रहता है।
+discord-hide-details = विवरण छुपाएं
+discord-hide-details-desc = केवल वही दिखाएँ जो संगीत बज रहा है। कोई ट्रैक विवरण, कलाकृति, समय या बटन साझा नहीं किए जाते हैं।
+discord-status = Discord स्थिति
+discord-status-text = स्थिति पाठ
+discord-status-text-desc = सदस्य सूची में अपने नाम के नीचे पहली पंक्ति चुनें। प्रोफ़ाइल कार्ड हमेशा ऐप का नाम दिखाता है.
+discord-app-name = ऐप का नाम
+discord-app-name-desc = Discord में “{ $name }” को प्रतिस्थापित करता है। मूल रखने के लिए इसे खाली छोड़ दें।
+discord-card = Discord कार्ड
+discord-card-note = एक पंक्ति के बगल का लिंक इसे क्लिक करने योग्य बनाता है और YouTube Music पर संबंधित आइटम खोलता है।
+discord-line-one = पंक्ति 1
+discord-line-two = पंक्ति 2
+discord-line-three = पंक्ति 3
+discord-line-one-desc = हेडर के नीचे बोल्ड लाइन।
+discord-line-two-desc = इसके नीचे की पंक्ति।
+discord-line-three-desc = कलाकृति को घुमाने पर अंतिम पंक्ति भी दिखाई जाती है। कलाकृति की आवश्यकता है.
+discord-clickable = क्लिक करने योग्य: { $label }
+discord-album-art = एल्बम कला
+discord-album-art-desc = गाने के बगल में कलाकृति दिखाएं। इसका लिंक एल्बम खोलता है या, यदि अनुपलब्ध है, तो गाना खोलता है।
+discord-badge = बैज
+discord-badge-desc = कलाकृति पर एक छोटी छवि: कलाकार की तस्वीर या ऐप आइकन।
+discord-time = समय
+discord-time-desc = प्लेबैक प्रगति दिखाएं। पूर्ण Discord प्रोफ़ाइल एक प्रगति बार दिखाती है।
+discord-buttons = Discord बटन
+discord-buttons-note = केवल अन्य लोग अधिकतम दो बटन देखते हैं। लिंक उपलब्ध होने पर दिखाई देते हैं, और एक साथ सुनें केवल एक सत्र में दिखाई देते हैं।
+discord-buttons-toggle = बटन
+discord-buttons-desc = कार्ड के नीचे बटन दिखाएं, जैसे YouTube Music पर गाने का लिंक।
+discord-first-button = पहला बटन
+discord-second-button = दूसरा बटन
+discord-song-title = गीत का शीर्षक
+discord-artist-photo = कलाकार का चित्र
+discord-you = आप
+discord-member-list = सदस्य सूची
+discord-profile-card = प्रोफ़ाइल कार्ड
+discord-reset = Discord सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें
+discord-example = उदाहरण
+discord-preview-paused = रुकने पर कार्ड छिपा रहता है। इसे दृश्यमान बनाए रखने के लिए रुकने पर शो चालू करें।
+discord-preview-buttons = केवल अन्य लोग ही बटन देखते हैं।
+discord-listening-to = { $name } सुन रहा हूँ
+discord-listen-on-youtube = YouTube Music पर सुनें
+
+
+discord-activity-name = गतिविधि का नाम
+discord-activity-name-desc = आपके डिस्कॉर्ड प्रोफ़ाइल पर दिखाए गए "सुनना..." लेबल को बदलता है। { $name } का उपयोग करने के लिए इसे खाली छोड़ दें।
+discord-card-note-local = मेलोरा आपके द्वारा चुने गए ट्रैक विवरण साझा करता है। ऑनलाइन संगीत सेवाओं के लिंक स्थानीय मोड में छिपे हुए हैं।
+discord-custom-image = कस्टम रिच प्रेजेंस मीडिया यूआरएल
+discord-custom-image-desc = किसी भी होस्ट से सीधे सार्वजनिक HTTPS छवि URL का उपयोग करें। मेलोरा पूर्ण रिज़ॉल्यूशन पर छवियों का पूर्वावलोकन करता है और GIF और WebP को एनिमेट करता है। ब्लैंक ट्रैक कवर या वर्गाकार मेलोरा लोगो का उपयोग करता है।
+discord-custom-image-invalid = एक वैध सार्वजनिक HTTPS छवि URL (256 वर्णों तक) दर्ज करें।
+discord-timer = टाइमर शैली
+discord-timer-elapsed = समाप्त (केवल प्रारंभ)
+discord-timer-remaining = शेष (केवल अंत)
+discord-timer-start-end = प्रारंभ + समाप्ति

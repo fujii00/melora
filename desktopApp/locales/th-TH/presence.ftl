@@ -1,0 +1,56 @@
+### App interface.
+
+discord-show-song = แสดงเพลงที่คุณกำลังเล่นในโปรไฟล์ Discord ของคุณ
+discord-show-paused = แสดงเมื่อหยุดชั่วคราว
+discord-show-paused-desc = ให้มองเห็นการ์ดในขณะที่หยุดชั่วคราว ตัวจับเวลาถูกซ่อนอยู่ใน Discord จนกว่าการเล่นจะดำเนินต่อไป
+discord-hide-details = ซ่อนรายละเอียด
+discord-hide-details-desc = แสดงเฉพาะเพลงที่กำลังเล่นอยู่ ไม่มีการแชร์รายละเอียดแทร็ก อาร์ตเวิร์ค เวลา หรือปุ่ม
+discord-status = สถานะ Discord
+discord-status-text = ข้อความสถานะ
+discord-status-text-desc = เลือกบรรทัดแรกใต้ชื่อของคุณในรายชื่อสมาชิก การ์ดโปรไฟล์จะแสดงชื่อแอปเสมอ
+discord-app-name = ชื่อแอป
+discord-app-name-desc = แทนที่ “{ $name }” ใน Discord เว้นว่างไว้เพื่อคงต้นฉบับไว้
+discord-card = การ์ด Discord
+discord-card-note = ลิงก์ข้างบรรทัดทำให้สามารถคลิกได้และเปิดรายการที่เกี่ยวข้องบน YouTube Music
+discord-line-one = บรรทัดที่ 1
+discord-line-two = บรรทัด 2
+discord-line-three = บรรทัดที่ 3
+discord-line-one-desc = เส้นหนา ใต้ส่วนหัว
+discord-line-two-desc = บรรทัดด้านล่าง
+discord-line-three-desc = บรรทัดสุดท้าย ซึ่งจะแสดงเมื่อวางเมาส์เหนืออาร์ตเวิร์กด้วย ต้องมีงานศิลปะ
+discord-clickable = คลิกได้: { $label }
+discord-album-art = ปกอัลบั้ม
+discord-album-art-desc = แสดงผลงานศิลปะข้างเพลง ลิงก์จะเปิดอัลบั้มหรือเพลง (หากไม่มี)
+discord-badge = ตราสัญลักษณ์
+discord-badge-desc = รูปภาพขนาดเล็กบนอาร์ตเวิร์ก: รูปภาพของศิลปินหรือไอคอนแอป
+discord-time = เวลา
+discord-time-desc = แสดงความคืบหน้าในการเล่น โปรไฟล์ Discord แบบเต็มจะแสดงแถบความคืบหน้า ปุ่ม
+discord-buttons = Discord
+discord-buttons-note = มีเพียงคนอื่นเท่านั้นที่เห็นปุ่มสูงสุดสองปุ่ม ลิงก์จะปรากฏขึ้นเมื่อมีให้ใช้งาน และ Listen together จะปรากฏเฉพาะในเซสชันเท่านั้น ปุ่ม
+discord-buttons-toggle = ปุ่ม
+discord-buttons-desc = แสดงปุ่มใต้การ์ด เช่น ลิงก์ไปยังเพลงใน YouTube Music
+discord-first-button = ปุ่มแรก
+discord-second-button = ปุ่มที่สอง
+discord-song-title = ชื่อเพลง
+discord-artist-photo = รูปภาพของศิลปิน
+discord-you = คุณ
+discord-member-list = รายชื่อสมาชิก
+discord-profile-card = การ์ดโปรไฟล์
+discord-reset = รีเซ็ตการตั้งค่า Discord เป็นค่าเริ่มต้น
+discord-example = ตัวอย่าง
+discord-preview-paused = การ์ดถูกซ่อนไว้ขณะหยุดชั่วคราว เปิดแสดงเมื่อหยุดชั่วคราวเพื่อให้มองเห็นได้
+discord-preview-buttons = มีเพียงคนอื่นเท่านั้นที่เห็นปุ่ม
+discord-listening-to = กำลังฟัง { $name }
+discord-listen-on-youtube = ฟังบน YouTube Music
+
+
+discord-activity-name = ชื่อกิจกรรม
+discord-activity-name-desc = เปลี่ยนป้ายกำกับ “กำลังฟัง …” ที่แสดงบนโปรไฟล์ Discord ของคุณ เว้นว่างไว้เพื่อใช้ { $name }
+discord-card-note-local = Melora แบ่งปันรายละเอียดแทร็กที่คุณเลือก ลิงก์ไปยังบริการเพลงออนไลน์ถูกซ่อนอยู่ในโหมดท้องถิ่น
+discord-custom-image = URL สื่อการแสดงตนแบบ Rich แบบกำหนดเอง
+discord-custom-image-desc = ใช้ URL รูปภาพ HTTPS สาธารณะโดยตรงจากโฮสต์ใดๆ Melora แสดงตัวอย่างภาพที่ความละเอียดเต็มและสร้างภาพเคลื่อนไหว GIF และ WebP Blank ใช้ปกแทร็กหรือโลโก้ Melora ทรงสี่เหลี่ยม
+discord-custom-image-invalid = ป้อน URL รูปภาพ HTTPS สาธารณะที่ถูกต้อง (สูงสุด 256 อักขระ)
+discord-timer = แบบตั้งเวลา
+discord-timer-elapsed = ผ่านไปแล้ว (เริ่มต้นเท่านั้น)
+discord-timer-remaining = ที่เหลืออยู่ (จบเท่านั้น)
+discord-timer-start-end = เริ่มต้น + สิ้นสุด

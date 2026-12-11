@@ -1,0 +1,84 @@
+### The player: the bar along the bottom, now playing and the mini player.
+
+# For screen readers, on the time beside the progress line ("0:36 / 1:27"), which a
+# click switches to the time left ("-0:51 / 1:27") and back. { $time } is the time as shown.
+player-time-show-left = { $time }. Resterende tijd tonen
+player-time-show-length = { $time }. Duur van het nummer tonen
+
+# From the interface-wide catalog (#228).
+player-full-screen = Volledig scherm
+player-exit-full-screen = Volledig scherm verlaten
+player-pip = Beeld-in-beeld
+player-with-shortcut = { $action } ({ $key })
+player-fit-video = Aan scherm aanpassen
+player-fill-video = Scherm vullen
+player-comments = Reacties
+player-no-lyrics = Geen songtekst voor dit nummer
+player-video-lyrics = De tekst loopt gelijk met de audio. Schakel over naar Nummer.
+player-loading-lyrics = Songtekst laden…
+player-resume-autoscroll = Automatisch scrollen hervatten
+player-lyrics-unsynced = Deze songtekst loopt niet gelijk
+player-sync-syllable = Per lettergreep gesynchroniseerd
+player-sync-word = Per woord gesynchroniseerd
+player-sync-line = Per regel gesynchroniseerd
+player-sync-none = Niet gesynchroniseerd
+player-lyrics-source = Songtekstbron
+player-only-lyrics-source = Songtekstbron · slechts één gevonden
+player-lyrics-source-name = Songtekstbron: { $name }
+player-lyrics-from-unison = Songtekst van Unison
+player-lyrics-submitted-by = ingediend door { $name }
+player-timing = Timing
+player-lyrics-later = Songtekst later (+0,1 s)
+player-lyrics-earlier = Songtekst eerder (−0,1 s)
+player-timing-reset = Timing van dit nummer. Dubbelklik om te herstellen.
+player-translation-language = Vertaling · { $language }
+player-nothing-playing = Er speelt niets
+player-full-window = Volledig venster
+player-more = Meer
+player-less = Minder
+player-volume-level = Volume { $percent }%
+player-playing-playlist = Speelt uit de afspeellijst
+player-playing-album = Speelt uit het album
+player-playing-artist = Speelt van de artiestenpagina
+player-playing-podcast = Speelt uit de podcast
+player-shuffle-on = Willekeurig aan
+player-shuffle-off = Willekeurig uit
+player-repeat-off = Herhalen uit
+player-repeat-all = Alles herhalen
+player-repeat-one = Dit nummer herhalen
+player-hide-queue = Wachtrij verbergen
+player-show-queue = Wachtrij tonen
+player-play-item = { $title } afspelen
+player-pause-item = { $title } pauzeren
+player-next-song = Volgend nummer
+player-previous-song = Vorig nummer
+player-added-by = Toegevoegd door { $name }
+player-play-next = Hierna afspelen
+player-start-radio = Radio starten
+player-go-to-album = Naar album
+player-go-to-artist = Naar artiest
+player-sleep-timer = Slaaptimer
+player-sleep-off = Uit
+player-sleep-minutes = { $minutes } min
+player-sleep-song-end = Einde van het nummer
+
+
+player-song-explicit = { $title }, expliciete
+player-related = Gerelateerd
+player-loading-related = Laden gerelateerd…
+player-no-related = Niets gerelateerd aan dit nummer
+player-related-load-failed = Kan gerelateerde muziek
+player-copy-lyric-line = Kopieerregel
+player-copy-lyrics = Kopieer songtekst
+player-lyric-line-copied = Lijn gekopieerd
+player-lyrics-copied = Songtekst gekopieerd
+player-lyrics-original-retimed = Getimed vanaf de originele
+player-lyrics-written-by = Geschreven door { $name }
+player-lyrics-written-by-several = Geschreven door { $names } & { $last }
+player-speed-pitch-details = { $name } · { $details }
+player-pitch-semitones =
+    { $count ->
+        [one] { $pitch } halve toon
+       *[other] { $pitch } halve tonen
+    }
+player-reverb-amount = Reverb { $percent }%

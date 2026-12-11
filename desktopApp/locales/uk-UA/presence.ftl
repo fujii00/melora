@@ -1,0 +1,56 @@
+### App interface.
+
+discord-show-song = Показує поточний трек у вашому профілі Discord.
+discord-show-paused = Показувати на паузі
+discord-show-paused-desc = Картка лишається видимою на паузі. Таймер приховано до відновлення.
+discord-hide-details = Приховувати подробиці
+discord-hide-details-desc = Показує лише факт відтворення. Дані треку, обкладинка, час і кнопки не передаються.
+discord-status = Статус Discord
+discord-status-text = Текст статусу
+discord-status-text-desc = Виберіть перший рядок під вашим ім’ям у списку учасників. У картці профілю завжди видно назву застосунку.
+discord-app-name = Назва застосунку
+discord-app-name-desc = Замінює «{ $name }» у Discord. Лишіть поле порожнім, щоб зберегти початкову назву.
+discord-card = Картка Discord
+discord-card-note = Посилання поруч із рядком відкриває відповідну сторінку в YouTube Music.
+discord-line-one = Рядок 1
+discord-line-two = Рядок 2
+discord-line-three = Рядок 3
+discord-line-one-desc = Рядок напівжирним шрифтом під заголовком.
+discord-line-two-desc = Рядок під першим.
+discord-line-three-desc = Останній рядок з’являється й після наведення на обкладинку. Потрібна обкладинка.
+discord-clickable = Посилання: { $label }
+discord-album-art = Обкладинка
+discord-album-art-desc = Показує обкладинку поруч із треком. Посилання веде до альбому або самого треку.
+discord-badge = Піктограма
+discord-badge-desc = Маленьке зображення на обкладинці: фото виконавця або піктограма застосунку.
+discord-time = Час
+discord-time-desc = Показує поступ відтворення. У повному профілі це смуга поступу.
+discord-buttons = Кнопки Discord
+discord-buttons-note = Інші бачать до двох кнопок. Посилання з’являються, коли доступні, а «Слухати разом» — під час сеансу.
+discord-buttons-toggle = Кнопки
+discord-buttons-desc = Показує кнопки під карткою, наприклад посилання на трек у YouTube Music.
+discord-first-button = Перша кнопка
+discord-second-button = Друга кнопка
+discord-song-title = Назва треку
+discord-artist-photo = Фото виконавця
+discord-you = Ви
+discord-member-list = Список учасників
+discord-profile-card = Картка профілю
+discord-reset = Скинути налаштування Discord
+discord-example = Приклад
+discord-preview-paused = На паузі картку приховано. Щоб лишити її видимою, увімкніть «Показувати на паузі».
+discord-preview-buttons = Кнопки видно лише іншим користувачам.
+discord-listening-to = Слухає { $name }
+discord-listen-on-youtube = Слухати в YouTube Music
+
+
+discord-activity-name = Назва діяльності
+discord-activity-name-desc = Змінює позначку «Слухання…», яка відображається у вашому профілі Discord. Залиште поле порожнім, щоб використовувати { $name }.
+discord-card-note-local = Мелора ділиться деталями вибраного треку. Посилання на музичні онлайн-сервіси приховані в локальному режимі.
+discord-custom-image = Custom Rich Presence URL-адреса медіа
+discord-custom-image-desc = Використовуйте пряму публічну URL-адресу зображення HTTPS з будь-якого хосту. Melora попередньо переглядає зображення в повній роздільній здатності та анімує GIF-файли та WebP. Blank використовує обкладинку доріжки або квадратний логотип Melora.
+discord-custom-image-invalid = Введіть дійсну загальнодоступну URL-адресу зображення HTTPS (до 256 символів).
+discord-timer = Стиль таймера
+discord-timer-elapsed = Минув (лише початок)
+discord-timer-remaining = Залишилося (лише кінець)
+discord-timer-start-end = Початок + кінець

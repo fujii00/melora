@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Melora
+Comment=Local music library and player
+Exec=melora %U
+Icon=melora
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+StartupWMClass=melora
+MimeType=audio/flac;audio/mp4;audio/mpeg;audio/ogg;audio/opus;audio/wav;audio/x-wav;audio/x-vorbis+ogg;

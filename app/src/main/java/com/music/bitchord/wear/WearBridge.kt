@@ -89,9 +89,8 @@ import com.music.bitchord.wear.WearProtocol as P
  * the BitChord app on it is known to be reachable — and a phone with no Wear OS
  * app at all answers that with an error, once, and is left alone after it.
  *
- * TV builds from these sources too, and carries a no-op file at this same path
- * in its place (tv/src/main/java/.../wear/WearBridge.kt), so neither Play
- * services Wearable nor [WearCommandService] reach the TV app.
+ * The phone only publishes state and handles commands when a paired watch is
+ * reachable; otherwise this bridge stays idle.
  */
 object WearBridge {
 

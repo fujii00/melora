@@ -1,0 +1,56 @@
+### App interface.
+
+discord-show-song = Affiche le titre en cours sur votre profil Discord.
+discord-show-paused = Afficher en pause
+discord-show-paused-desc = Garde la carte visible en pause. Le compteur est masqué jusqu’à la reprise.
+discord-hide-details = Masquer les détails
+discord-hide-details-desc = Indique uniquement que de la musique est en cours. Détails, pochette, temps et boutons ne sont pas partagés.
+discord-status = Statut Discord
+discord-status-text = Texte du statut
+discord-status-text-desc = Choisissez la première ligne sous votre nom dans la liste. La carte affiche toujours le nom de l’application.
+discord-app-name = Nom de l’application
+discord-app-name-desc = Remplace « { $name } » dans Discord. Laissez vide pour garder le nom d’origine.
+discord-card = Carte Discord
+discord-card-note = Le lien à côté d’une ligne est activé lorsqu’une destination est disponible.
+discord-card-note-local = Melora partage les informations du titre choisies. Les liens vers les services musicaux en ligne sont masqués en mode local.
+discord-line-one = Ligne 1
+discord-line-two = Ligne 2
+discord-line-three = Ligne 3
+discord-line-one-desc = La ligne en gras sous l’en-tête.
+discord-line-two-desc = La ligne du dessous.
+discord-line-three-desc = La dernière ligne apparaît aussi au survol de la pochette. Nécessite une pochette.
+discord-clickable = Cliquable : { $label }
+discord-album-art = Pochette
+discord-album-art-desc = Affiche la pochette à côté du titre. Le lien ouvre l’album ou, à défaut, le titre.
+discord-badge = Badge
+discord-badge-desc = Petite image sur la pochette : photo de l’artiste ou icône de l’application.
+discord-time = Temps
+discord-time-desc = Affiche la progression de lecture. Le profil complet comporte une barre de progression.
+discord-buttons = Boutons Discord
+discord-buttons-note = Les autres voient jusqu’à deux boutons. Seuls les liens disponibles s’affichent. L’écoute collective s’affiche en session.
+discord-buttons-toggle = Boutons
+discord-buttons-desc = Affiche les boutons sous la carte lorsqu’une destination est disponible.
+discord-first-button = Premier bouton
+discord-second-button = Deuxième bouton
+discord-song-title = Titre du morceau
+discord-artist-photo = Photo de l’artiste
+discord-you = Vous
+discord-member-list = Liste des membres
+discord-profile-card = Carte de profil
+discord-reset = Réinitialiser les paramètres Discord
+discord-example = Exemple
+discord-preview-paused = La carte est masquée en pause. Activez Afficher en pause pour la garder visible.
+discord-preview-buttons = Seules les autres personnes voient les boutons.
+discord-listening-to = Écoute { $name }
+discord-listen-on-youtube = Écouter le titre
+
+
+discord-activity-name = Nom de l'activité
+discord-activity-name-desc = Modifie l’étiquette « Écouter… » affichée sur votre profil Discord. Laissez-le vide pour utiliser { $name }.
+discord-custom-image = URL multimédia de présence enrichie personnalisée
+discord-custom-image-desc = Utilisez une URL d’image HTTPS publique directe à partir de n’importe quel hôte. Melora prévisualise les images en pleine résolution et anime les GIF et WebP. Blank utilise le cache-piste ou le logo carré Melora.
+discord-custom-image-invalid = Saisissez une URL d'image HTTPS publique valide (jusqu'à 256 caractères).
+discord-timer = Style minuterie
+discord-timer-elapsed = Écoulé (démarrage uniquement)
+discord-timer-remaining = Restant (fin uniquement)
+discord-timer-start-end = Début + fin

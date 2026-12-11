@@ -6,11 +6,11 @@
 
 # Melora
 
-### Your music, beautifully played.
+### Your music, beautifully played on Android and desktop.
 
-Melora is a music player for the music stored on your devices. Browse your collection, organize playlists, and enjoy a polished listening experience built around your own files.
+Melora brings your music library to Android, Windows, macOS, and Linux. Browse your collection, organize playlists, and enjoy a polished listening experience built around your own files.
 
-[Download](#download) · [Features](#features) · [Build](#build) · [Contributing](#contributing) · [License](#license)
+[Desktop app](#desktop-app) · [Android app](#android-app) · [Features](#features) · [Build](#build) · [Contributing](#contributing) · [License](#license)
 
 [![Join our Discord](https://img.shields.io/badge/Join%20our%20Discord-5865F2?logo=discord&logoColor=white)](https://discord.gg/7D8jd5XAnP)
 
@@ -18,7 +18,7 @@ Melora is a music player for the music stored on your devices. Browse your colle
 
 <div align="center">
 
-<img src="meloba%20banner.png" alt="Melora app banner" width="100%" />
+<img src="melora%20pc%20main.png" alt="Melora desktop music player on macOS, Windows, and Linux" width="100%" />
 
 </div>
 
@@ -37,13 +37,30 @@ Melora is a music player for the music stored on your devices. Browse your colle
 
 Melora plays music available to the user as local files or personal library sources. It does not require a streaming account to play local music.
 
-## Download
+## Desktop app
+
+Melora Desktop is the Rust desktop player for Windows, macOS, and Linux. It includes local music playback, library browsing, artwork and metadata support, lyrics, and desktop integrations.
+
+The [Melora Desktop v0.4.1 release](https://github.com/fujii00/melora/releases/tag/desktop-v0.4.1) publishes the source code. It does not include prebuilt installers; build it locally using the instructions below.
+
+## Android app
 
 Download the latest Android APK from [Melora Releases](https://github.com/fujii00/melora/releases). For most Android phones, choose the **arm64-v8a** APK. The universal APK supports more device types but is larger.
 
 To install an APK, allow your browser or file manager to install unknown apps when Android prompts you, then open the downloaded file.
 
 ## Build
+
+### Desktop
+
+Install stable Rust and the native development packages required by your operating system. Then build the desktop app from the repository root:
+
+```powershell
+cd desktopApp
+cargo build --release --locked
+```
+
+### Android
 
 1. Install Android Studio and its Android SDK.
 2. Clone this repository and open it in Android Studio, or build from the project folder with the Gradle wrapper.

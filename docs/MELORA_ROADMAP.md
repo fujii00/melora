@@ -55,11 +55,9 @@ Melora is a design-led music player for everyone. The local collection is the de
 
 ### 6. Platform strategy
 
-- Android phones and tablets are the first reference experience.
-- Android TV builds on existing USB library support and focuses on remote-friendly collection browsing.
+- Android phones and tablets remain the mobile reference experience.
 - Wear OS remains a companion for phone playback unless a separate on-watch library is explicitly scoped.
-- Defer the web integration while local Android work lands.
-- Explore a desktop port after the shared UI and playback boundaries are mapped. Reuse Kotlin Multiplatform shared UI and core where they fit; treat filesystem permissions, audio output, library scanning, and platform integrations as desktop-specific work. Decide a target desktop platform before committing to delivery scope.
+- Melora Desktop is a separate Rust app for Windows, macOS, and Linux, with native filesystem, audio, and platform integrations.
 
 ## First release checks
 

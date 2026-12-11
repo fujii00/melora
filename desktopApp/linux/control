@@ -1,0 +1,9 @@
+Package: melora
+Version: @VERSION@
+Section: sound
+Priority: optional
+Architecture: amd64
+Maintainer: Melora <noreply@github.com>
+Description: Local music library and player
+ Melora plays music files from folders on this device.
+Depends: libgtk-3-0, libwebkit2gtk-4.1-0, libayatana-appindicator3-1, libasound2, libdbus-1-3

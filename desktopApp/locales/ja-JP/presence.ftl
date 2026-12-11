@@ -1,0 +1,56 @@
+### App interface.
+
+discord-show-song = 再生中の曲を Discord プロフィールに表示します。
+discord-show-paused = 一時停止中も表示
+discord-show-paused-desc = 一時停止中もカードを表示します。再開するまで Discord の再生時間は非表示になります。
+discord-hide-details = 詳細を非表示
+discord-hide-details-desc = 音楽の再生中であることだけを表示します。曲の詳細、カバー、時間、ボタンは共有されません。
+discord-status = Discord のステータス
+discord-status-text = ステータスのテキスト
+discord-status-text-desc = メンバー一覧で名前の下に表示する最初の行を選びます。プロフィールカードには常にアプリ名が表示されます。
+discord-app-name = アプリ名
+discord-app-name-desc = Discord に表示される「{ $name }」を置き換えます。空欄で元の名前を使います。
+discord-card = Discord のカード
+discord-card-note = 行をリンクにすると、対応する項目を YouTube Music で開けます。
+discord-line-one = 1 行目
+discord-line-two = 2 行目
+discord-line-three = 3 行目
+discord-line-one-desc = 見出しの下にある太字の行です。
+discord-line-two-desc = その下の行です。
+discord-line-three-desc = 最後の行です。カバーにポインターを合わせると表示されるため、カバーが必要です。
+discord-clickable = リンク：{ $label }
+discord-album-art = アルバムカバー
+discord-album-art-desc = 曲の横にカバーを表示します。リンクはアルバムを開き、アルバムがなければ曲を開きます。
+discord-badge = バッジ
+discord-badge-desc = カバーの端に、アーティスト画像またはアプリアイコンを表示します。
+discord-time = 再生時間
+discord-time-desc = 再生の進み具合を表示します。Discord のプロフィール全体では進行バーが表示されます。
+discord-buttons = Discord のボタン
+discord-buttons-note = ほかの人に最大 2 つのボタンが表示されます。有効なリンクだけが表示され、「一緒に聴く」はセッション中に表示されます。
+discord-buttons-toggle = ボタン
+discord-buttons-desc = カードの下に、YouTube Music の曲へのリンクなどのボタンを表示します。
+discord-first-button = 1 つ目のボタン
+discord-second-button = 2 つ目のボタン
+discord-song-title = 曲名
+discord-artist-photo = アーティスト画像
+discord-you = あなた
+discord-member-list = メンバー一覧
+discord-profile-card = プロフィールカード
+discord-reset = Discord の設定をリセット
+discord-example = 例
+discord-preview-paused = 一時停止中はカードが非表示です。「一時停止中も表示」で表示を続けられます。
+discord-preview-buttons = ボタンはほかの人にだけ表示されます。
+discord-listening-to = { $name } を聴いています
+discord-listen-on-youtube = YouTube Music で聴く
+
+
+discord-activity-name = アクティビティ名
+discord-activity-name-desc = Discord プロフィールに表示される「Listening to …」ラベルを変更します。 { $name } を使用する場合は空白のままにします。
+discord-card-note-local = Melora は、選択したトラックの詳細を共有します。オンライン音楽サービスへのリンクは、ローカル モードでは非表示になります。
+discord-custom-image = カスタム リッチ プレゼンス メディア URL
+discord-custom-image-desc = 任意のホストからの直接パブリック HTTPS イメージ URL を使用します。 Melora は、画像をフル解像度でプレビューし、GIF と WebP をアニメーション化します。ブランクはトラックカバーまたはスクエアメローラロゴを使用。
+discord-custom-image-invalid = 有効なパブリック HTTPS イメージ URL を入力します (最大 256 文字)。
+discord-timer = タイマースタイル
+discord-timer-elapsed = 経過 (開始のみ)
+discord-timer-remaining = 残り(終了のみ)
+discord-timer-start-end = 開始+終了

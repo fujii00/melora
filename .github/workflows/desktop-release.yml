@@ -1,0 +1,237 @@
+name: Melora Desktop release
+
+on:
+  push:
+    tags:
+      - 'desktop-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x64
+            suffix: ''
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            arch: arm64
+            suffix: '-arm64'
+    defaults:
+      run:
+        working-directory: desktopApp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktopApp -> target
+          key: ${{ matrix.target }}
+      - name: Build Melora
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Package installer and portable zip
+        shell: pwsh
+        env:
+          MELORA_VERSION: ${{ github.ref_name }}
+          MELORA_ARCH_SUFFIX: ${{ matrix.suffix }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          $version = $env:MELORA_VERSION -replace '^desktop-v', ''
+          $env:MELORA_VERSION = $version
+          $binary = "target/$env:TARGET/release/melora.exe"
+          $dist = "dist"
+          New-Item -ItemType Directory -Force -Path $dist | Out-Null
+          $portable = Join-Path $dist 'portable'
+          New-Item -ItemType Directory -Force -Path $portable | Out-Null
+          Copy-Item $binary (Join-Path $portable 'melora.exe')
+          Set-Content -NoNewline (Join-Path $portable 'portable.txt') 'Melora portable'
+          Copy-Item '..\LICENSE' $portable
+          Copy-Item 'THIRD_PARTY.md' $portable
+          Compress-Archive -Path "$portable/*" -DestinationPath "$dist/Melora-portable-$version$env:MELORA_ARCH_SUFFIX.zip" -CompressionLevel Optimal
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe'
+          if (!(Test-Path $iscc)) { throw 'Inno Setup 6 is required to create the Windows installer.' }
+          & $iscc '/Qp' "installer/melora.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup exited with $LASTEXITCODE" }
+          Get-ChildItem $dist -File | Sort-Object Name | Select-Object Name, @{Name='Size (MiB)'; Expression={[math]::Round($_.Length / 1MB, 2)}} | Format-Table -AutoSize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melora-windows-${{ matrix.arch }}
+          path: desktopApp/dist/Melora-*
+          if-no-files-found: error
+
+  macos:
+    name: macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: aarch64-apple-darwin
+            arch: aarch64
+          - runner: macos-15-intel
+            target: x86_64-apple-darwin
+            arch: x86_64
+    defaults:
+      run:
+        working-directory: desktopApp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktopApp -> target
+          key: ${{ matrix.target }}
+      - name: Build Melora
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Package DMG and portable zip
+        env:
+          MELORA_VERSION: ${{ github.ref_name }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          version="${MELORA_VERSION#desktop-v}"
+          mkdir -p dist/Melora.app/Contents/{MacOS,Resources} dist/portable/Melora.app/Contents/{MacOS,Resources}
+          cp "target/$TARGET/release/melora" dist/Melora.app/Contents/MacOS/melora
+          cp "target/$TARGET/release/melora" dist/portable/Melora.app/Contents/MacOS/melora
+          cp macos/Info.plist dist/Melora.app/Contents/Info.plist
+          cp macos/Info.plist dist/portable/Melora.app/Contents/Info.plist
+          cp assets/icon/icon-macos.png dist/Melora.app/Contents/Resources/melora.png
+          cp assets/icon/icon-macos.png dist/portable/Melora.app/Contents/Resources/melora.png
+          cp ../LICENSE THIRD_PARTY.md dist/Melora.app/Contents/Resources/
+          cp ../LICENSE THIRD_PARTY.md dist/portable/Melora.app/Contents/Resources/
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" dist/Melora.app/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $version" dist/Melora.app/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" dist/portable/Melora.app/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $version" dist/portable/Melora.app/Contents/Info.plist
+          printf 'Melora portable\n' > dist/portable/Melora.app/Contents/Resources/portable.txt
+          mkdir -p dist/icon.iconset
+          for size in 16 32 128 256 512; do sips -z "$size" "$size" assets/icon/icon-macos.png --out "dist/icon.iconset/icon_${size}x${size}.png" >/dev/null; done
+          for size in 16 32 128 256 512; do double=$((size * 2)); sips -z "$double" "$double" assets/icon/icon-macos.png --out "dist/icon.iconset/icon_${size}x${size}@2x.png" >/dev/null; done
+          iconutil -c icns dist/icon.iconset -o dist/Melora.app/Contents/Resources/AppIcon.icns
+          cp dist/Melora.app/Contents/Resources/AppIcon.icns dist/portable/Melora.app/Contents/Resources/AppIcon.icns
+          chmod +x dist/Melora.app/Contents/MacOS/melora dist/portable/Melora.app/Contents/MacOS/melora
+          codesign --force --deep --sign - dist/Melora.app
+          codesign --force --deep --sign - dist/portable/Melora.app
+          hdiutil create -volname Melora -srcfolder dist/Melora.app -ov -format UDZO "dist/Melora-$version-macos-${{ matrix.arch }}.dmg"
+          ditto -c -k --sequesterRsrc --keepParent dist/portable/Melora.app "dist/Melora-portable-$version-macos-${{ matrix.arch }}.zip"
+          du -h dist/Melora-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melora-macos-${{ matrix.arch }}
+          path: desktopApp/dist/Melora-*
+          if-no-files-found: error
+
+  linux:
+    name: Linux (x86_64)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: desktopApp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native build and package tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl file gettext libasound2-dev libayatana-appindicator3-dev libdbus-1-dev libgtk-3-dev libssl-dev libwebkit2gtk-4.1-dev librsvg2-dev patchelf rpm zstd
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktopApp -> target
+          key: x86_64-unknown-linux-gnu
+      - name: Build Melora
+        run: cargo build --release --locked --target x86_64-unknown-linux-gnu
+      - name: Package tarballs, deb, rpm, and AppImage
+        env:
+          MELORA_VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${MELORA_VERSION#desktop-v}"
+          arch=x86_64
+          mkdir -p dist/tar/Melora dist/portable/Melora dist/deb/DEBIAN dist/deb/usr/lib/melora dist/deb/usr/bin dist/deb/usr/share/applications dist/deb/usr/share/icons/hicolor/256x256/apps dist/rpm/BUILD dist/rpm/RPMS dist/rpm/SOURCES dist/rpm/SPECS dist/rpm/SRPMS AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp target/x86_64-unknown-linux-gnu/release/melora dist/tar/Melora/melora
+          cp target/x86_64-unknown-linux-gnu/release/melora dist/portable/Melora/melora
+          cp ../LICENSE THIRD_PARTY.md dist/tar/Melora/
+          cp ../LICENSE THIRD_PARTY.md dist/portable/Melora/
+          cp assets/icon/icon.png dist/tar/Melora/melora.png
+          cp assets/icon/icon.png dist/portable/Melora/melora.png
+          cp assets/icon/icon.png dist/deb/usr/share/icons/hicolor/256x256/apps/melora.png
+          mkdir -p dist/deb/usr/share/doc/melora
+          cp ../LICENSE dist/deb/usr/share/doc/melora/copyright
+          cp THIRD_PARTY.md dist/deb/usr/share/doc/melora/THIRD_PARTY.md
+          cp assets/icon/icon.png AppDir/usr/share/icons/hicolor/256x256/apps/melora.png
+          chmod +x dist/tar/Melora/melora dist/portable/Melora/melora
+          cp linux/install.sh dist/tar/Melora/install.sh
+          chmod +x dist/tar/Melora/install.sh
+          printf 'Melora portable\n' > dist/portable/Melora/portable.txt
+          tar -C dist/tar -I 'gzip -9' -cf "dist/Melora-$version-linux-$arch.tar.gz" Melora
+          tar -C dist/portable -I 'gzip -9' -cf "dist/Melora-portable-$version-linux-$arch.tar.gz" Melora
+          cp target/x86_64-unknown-linux-gnu/release/melora dist/deb/usr/lib/melora/melora
+          printf 'Melora deb package\n' > dist/deb/usr/lib/melora/deb.txt
+          ln -s /usr/lib/melora/melora dist/deb/usr/bin/melora
+          cp linux/melora.desktop dist/deb/usr/share/applications/melora.desktop
+          sed -i "s/@VERSION@/$version/g" linux/control
+          cp linux/control dist/deb/DEBIAN/control
+          dpkg-deb --root-owner-group -Zxz -z9 --build dist/deb "dist/melora_${version}_amd64.deb"
+          cp target/x86_64-unknown-linux-gnu/release/melora dist/rpm/SOURCES/melora
+          cp linux/melora.desktop dist/rpm/SOURCES/melora.desktop
+          cp assets/icon/icon.png dist/rpm/SOURCES/melora.png
+          cp ../LICENSE dist/rpm/SOURCES/LICENSE
+          cp THIRD_PARTY.md dist/rpm/SOURCES/THIRD_PARTY.md
+          cp linux/melora.spec dist/rpm/SPECS/melora.spec
+          sed -i "s/@VERSION@/$version/g" dist/rpm/SPECS/melora.spec
+          rpmbuild --define "_topdir $(pwd)/dist/rpm" -bb dist/rpm/SPECS/melora.spec
+          cp "dist/rpm/RPMS/x86_64/melora-$version-1.x86_64.rpm" "dist/melora-$version-1.x86_64.rpm"
+          cp target/x86_64-unknown-linux-gnu/release/melora AppDir/usr/bin/melora
+          printf 'Melora AppImage\n' > AppDir/usr/bin/appimage.txt
+          mkdir -p AppDir/usr/share/doc/melora
+          cp ../LICENSE AppDir/usr/share/doc/melora/LICENSE
+          cp THIRD_PARTY.md AppDir/usr/share/doc/melora/
+          cp linux/melora.desktop AppDir/usr/share/applications/melora.desktop
+          curl -fsSL https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage -o /tmp/linuxdeploy.AppImage
+          chmod +x /tmp/linuxdeploy.AppImage
+          curl -fsSL https://github.com/linuxdeploy/linuxdeploy-plugin-gtk/releases/download/continuous/linuxdeploy-plugin-gtk-x86_64.AppImage -o /tmp/linuxdeploy-plugin-gtk
+          chmod +x /tmp/linuxdeploy-plugin-gtk
+          PATH="/tmp:$PATH" APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 /tmp/linuxdeploy.AppImage --appdir AppDir --executable target/x86_64-unknown-linux-gnu/release/melora --desktop-file linux/melora.desktop --icon-file assets/icon/icon.png --plugin gtk --output appimage
+          mv ./*.AppImage "dist/Melora-$version-linux-$arch.AppImage"
+          du -h dist/Melora-* dist/melora_*.deb dist/melora-*.rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: melora-linux-x86_64
+          path: |
+            desktopApp/dist/Melora-*
+            desktopApp/dist/melora_*.deb
+            desktopApp/dist/melora-*.rpm
+          if-no-files-found: error
+
+  publish:
+    name: Publish desktop release
+    needs: [windows, macos, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Melora Desktop Release
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-nightly.') }}
+          make_latest: false
+          generate_release_notes: true
+          files: release-assets/*
