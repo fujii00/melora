@@ -45,6 +45,8 @@ Download the Windows x64 setup installer or portable ZIP from the [Melora Deskto
 
 ## Android app
 
+<img src="meloba%20banner.png" alt="Melora Android app preview" width="100%" />
+
 Download the latest Android APK from [Melora Releases](https://github.com/fujii00/melora/releases). For most Android phones, choose the **arm64-v8a** APK. The universal APK supports more device types but is larger.
 
 To install an APK, allow your browser or file manager to install unknown apps when Android prompts you, then open the downloaded file.

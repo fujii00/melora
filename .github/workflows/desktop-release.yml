@@ -232,6 +232,6 @@ jobs:
           name: Melora Desktop Release
           draft: false
           prerelease: ${{ contains(github.ref_name, '-nightly.') }}
-          make_latest: false
+          make_latest: true
           generate_release_notes: true
           files: release-assets/*
