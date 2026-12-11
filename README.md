@@ -41,7 +41,7 @@ Melora plays music available to the user as local files or personal library sour
 
 Melora Desktop is the Rust desktop player for Windows, macOS, and Linux. It includes local music playback, library browsing, artwork and metadata support, lyrics, and desktop integrations.
 
-The [Melora Desktop v0.4.1 release](https://github.com/fujii00/melora/releases/tag/desktop-v0.4.1) publishes the source code. It does not include prebuilt installers; build it locally using the instructions below.
+Download the Windows x64 setup installer or portable ZIP from the [Melora Desktop v0.4.1 release](https://github.com/fujii00/melora/releases/tag/desktop-v0.4.1). macOS and Linux installers are not included in this release yet; build the app locally using the instructions below.
 
 ## Android app
 
